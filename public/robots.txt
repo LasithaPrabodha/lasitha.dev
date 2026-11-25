@@ -1,4 +1,13 @@
-User-agent: *
+# Search engines only.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Slurp
+User-agent: Applebot
 Allow: /
+
+# Everyone else: not welcome.
+User-agent: *
+Disallow: /
 
 Sitemap: https://www.lasitha.dev/sitemap.xml

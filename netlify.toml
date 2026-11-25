@@ -1,2 +1,13 @@
 [build.environment]
   NODE_VERSION = "22"
+
+# Block visitors (and bots) whose IP geolocates to mainland China.
+# Hong Kong (HK) and Macau (MO) are separate country codes and are not blocked.
+# Netlify lets an `nf_country` cookie override the detected country, so this
+# stops naive bots, not determined ones.
+[[redirects]]
+  from = "/*"
+  to = "/blocked.html"
+  status = 403
+  force = true
+  conditions = {Country = ["CN"]}
